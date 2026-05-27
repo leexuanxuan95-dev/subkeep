@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Subkeep — Privacy Policy</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; max-width: 720px; margin: 32px auto; padding: 0 24px; line-height: 1.6; color: #1a1a1a; }
+  h1 { font-size: 30px; letter-spacing: -0.01em; }
+  h2 { font-size: 20px; margin-top: 32px; }
+  code { background: #f3f3f3; padding: 1px 4px; border-radius: 3px; }
+  .meta { color: #666; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0f1116; color: #ececec; }
+    code { background: #1c1f27; }
+  }
+</style>
+</head>
+<body>
+  <h1>Privacy Policy</h1>
+  <p class="meta">Effective 2026-05-15 · Subkeep 1.0</p>
+
+  <p>Subkeep ("the app") is an iOS subscription tracker built by Zhang Jiahao ("we"). This is the simplest privacy policy we could write that is also true: <strong>Subkeep does not collect any personal data.</strong></p>
+
+  <h2>1. What Subkeep stores, where it stores it</h2>
+  <p>Everything you enter into Subkeep — the subscriptions you track, your reminder preferences, your App Lock setting, your base currency — is stored locally on your iPhone using Apple's SwiftData framework. If you enable <strong>iCloud sync</strong> (Pro+ feature, off by default), a copy is also stored in your own private iCloud database, end-to-end encrypted by Apple. Subkeep itself never has a copy.</p>
+
+  <h2>2. What Subkeep does not do</h2>
+  <ul>
+    <li>Subkeep does not contact any server we operate. We do not operate a server.</li>
+    <li>Subkeep does not link to your bank account, your credit card, or any aggregator (such as Plaid).</li>
+    <li>Subkeep does not embed any analytics SDK (no Firebase, Mixpanel, Amplitude, Sentry, Crashlytics, etc.), advertising SDK, attribution SDK, or feature-flag SDK.</li>
+    <li>Subkeep does not request the Apple advertising identifier (IDFA) and does not present an App Tracking Transparency prompt.</li>
+    <li>Subkeep does not share your subscriptions, your import results, or any other in-app data with anyone.</li>
+  </ul>
+
+  <h2>3. Permissions</h2>
+  <ul>
+    <li><strong>Photos.</strong> Requested only the first time you tap "Scan email screenshot." Used to read the image you pick so Subkeep can recognise a subscription on-device via Apple Vision. The image and the recognised text never leave your phone.</li>
+    <li><strong>Camera.</strong> Requested only if you use the camera to capture a receipt directly. Same on-device flow.</li>
+    <li><strong>Face ID.</strong> Requested only if you enable App Lock in Settings. Used to unlock the subscription list. Subkeep never sees your biometric data — Apple performs the match locally.</li>
+    <li><strong>Notifications.</strong> Requested on first launch. Used to deliver renewal reminders as local notifications. No push, no remote payload, no server is involved.</li>
+  </ul>
+  <p>Subkeep does <strong>not</strong> request HealthKit, Location, Contacts, Calendar, Microphone, Speech recognition, or motion data.</p>
+
+  <h2>4. .mbox and email screenshot imports</h2>
+  <p>When you import a Gmail <code>.mbox</code> file, Subkeep reads it from the URL you supplied (via the iOS file picker), parses it with a regex pipeline inside the app's sandbox, and extracts subscription candidates. The <code>.mbox</code> file's contents are never transmitted off the device. Subkeep does not retain the raw email bodies after the parse — only the extracted subscription records you confirm.</p>
+
+  <h2>5. Network traffic at runtime</h2>
+  <p>The complete set of network calls Subkeep makes at runtime is:</p>
+  <ol>
+    <li>Apple's StoreKit 2 handshake for subscription purchase and entitlement verification.</li>
+    <li>Apple's CloudKit handshake, only if you enable iCloud sync (Pro+).</li>
+    <li>A <code>UIApplication.open(_:)</code> to a provider's cancellation page in Safari — only when you tap "Open cancellation page" on a subscription detail screen.</li>
+  </ol>
+  <p>There is no other network surface. No analytics ping. No update check. No remote configuration. No telemetry.</p>
+
+  <h2>6. Children</h2>
+  <p>Subkeep is rated 4+ and does not knowingly collect personal data from anyone — including children — because it does not collect personal data at all.</p>
+
+  <h2>7. Changes to this policy</h2>
+  <p>If we ever change anything that affects what data the app handles, we will update this page and bump the app's version number. Material changes will be summarised in the "What's New" section of the App Store listing.</p>
+
+  <h2>8. Contact</h2>
+  <p>Questions, concerns, or audit requests: <a href="mailto:jasperabundant@gmail.com">jasperabundant@gmail.com</a>.</p>
+
+  <p style="margin-top:48px"><a href="index.html">← Back to Subkeep</a></p>
+</body>
+</html>
